@@ -7,11 +7,13 @@ Starts:  sim.launch.py (Gazebo, the robot, the bridge)  with world:=room.sdf by 
 
 Run it:  ros2 launch delivery_bot_bringup slam.launch.py
 Drive:   ros2 run teleop_twist_keyboard teleop_twist_keyboard
-Save:    ros2 run nav2_map_server map_saver_cli -f ~/ros2_ws/src/delivery_bot/delivery_bot_bringup/maps/room
+Save:    ros2 run nav2_map_server map_saver_cli -f ~/ros2_ws/src/delivery_bot/delivery_bot_bringup/maps/room \
+           --ros-args -p use_sim_time:=true -p save_map_timeout:=10.0
 """
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription
+from launch.actions import TimerAction
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -46,11 +48,15 @@ def generate_launch_description():
 
         # slam_toolbox's own launch: it starts the node and takes it through
         # configure -> activate. It publishes /map and the map -> odom transform.
-        IncludeLaunchDescription(
-            PathJoinSubstitution(
-                [FindPackageShare('slam_toolbox'), 'launch', 'online_async_launch.py']),
-            launch_arguments={'slam_params_file': LaunchConfiguration('slam_params_file'),
-                              'use_sim_time': 'true'}.items()),
+        # It waits 5 s for Gazebo to finish loading: slam_toolbox keeps its first scan and takes
+        # no other until the robot moves, so a scan from a half-loaded world would be the whole map.
+        TimerAction(period=5.0, actions=[
+            IncludeLaunchDescription(
+                PathJoinSubstitution(
+                    [FindPackageShare('slam_toolbox'), 'launch', 'online_async_launch.py']),
+                launch_arguments={'slam_params_file': LaunchConfiguration('slam_params_file'),
+                                  'use_sim_time': 'true'}.items()),
+        ]),
 
         Node(
             package='rviz2',

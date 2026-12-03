@@ -76,7 +76,8 @@ ros2 launch delivery_bot_bringup slam.launch.py                  # room.sdf
 ros2 launch delivery_bot_bringup slam.launch.py world:=empty.sdf
 ```
 
-Drive around from a second terminal until the map in RViz is complete. Go slowly and pass every
+Drive around from a second terminal until the map in RViz is complete. The map only grows while
+the robot moves: slam_toolbox takes a new scan every 20 cm or 17° of travel. Go slowly and pass every
 wall and obstacle at least once:
 
 ```bash
@@ -87,8 +88,11 @@ Then save the map from a third terminal, without stopping the launch:
 
 ```bash
 cd ~/ros2_ws/src/delivery_bot/delivery_bot_bringup/maps
-ros2 run nav2_map_server map_saver_cli -f room --ros-args -p use_sim_time:=true
+ros2 run nav2_map_server map_saver_cli -f room --ros-args -p use_sim_time:=true -p save_map_timeout:=10.0
 ```
+
+`save_map_timeout` gives it 10 s to find `/map`. The default is 2 s, and on some networks ROS takes
+longer than that to connect, which fails with `Failed to spin map subscription`.
 
 This writes `room.yaml` (resolution, origin) and `room.pgm` (the image). Rebuild so the map is copied
 into `install/`, where the navigation launch will look for it.

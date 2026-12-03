@@ -4,14 +4,37 @@
 |---|---|
 | [`ros2_ws/`](ros2_ws/) | ROS 2 Jazzy workspace. [`ros2_ws/src/delivery_bot`](ros2_ws/src/delivery_bot/) is the SR500 delivery robot: model, Gazebo simulation, SLAM mapping and Nav2 navigation. Its README covers building and running it. |
 
+## Requirements (ROS)
+
+- **Ubuntu 24.04** with **ROS 2 Jazzy** and **Gazebo Harmonic** (`ros-jazzy-desktop` and
+  `ros-jazzy-ros-gz`).
+- The ROS packages the robot uses: `slam_toolbox`, `nav2_bringup`, `ros_gz` and
+  `teleop_twist_keyboard`. After cloning, this installs whatever is missing:
+
+  ```bash
+  cd group-one-asap/ros2_ws
+  sudo rosdep init   # only the first time rosdep is used on the machine; skip if it says it already exists
+  rosdep update
+  rosdep install --from-paths src --ignore-src -y
+  ```
+
+- **A reasonably free computer.** Gazebo + Nav2 + RViz together need several CPU cores. Run **one
+  simulation at a time**, and close heavy apps (browsers with many tabs, other simulations) first.
+  On an overloaded machine Nav2's controller falls behind, and the robot stalls with
+  `Failed to make progress` or spins in place.
+
 ## Quick start (ROS)
 
 ```bash
 git clone https://github.com/Ayom04/group-one-asap.git
 cd group-one-asap/ros2_ws
 source /opt/ros/jazzy/setup.bash
-colcon build
+colcon build          # always build from ros2_ws, not from inside src/
 source install/setup.bash
 ros2 launch delivery_bot_bringup slam.launch.py         # make a map while you drive
 ros2 launch delivery_bot_bringup navigation.launch.py   # click a goal in RViz, it drives there
 ```
+
+Each new terminal needs `source /opt/ros/jazzy/setup.bash` and `source install/setup.bash` (from
+`ros2_ws`) before any `ros2` command. Step-by-step use of each launch, and what to expect, is in
+[`ros2_ws/src/delivery_bot/README.md`](ros2_ws/src/delivery_bot/README.md).

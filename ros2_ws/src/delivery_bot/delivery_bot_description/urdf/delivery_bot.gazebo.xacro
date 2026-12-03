@@ -5,7 +5,9 @@
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <!-- Friction: the wheels grip, the castors slide. -->
+    <!-- Friction: the drive wheels grip. Each version's file makes its castors slide.
+         Both versions name the drive wheels left_wheel_link / right_wheel_link, the joints
+         base_left_wheel_joint / base_right_wheel_joint, and set wheel_y and wheel_radius. -->
     <gazebo reference="left_wheel_link">
         <mu1>1.0</mu1>
         <mu2>1.0</mu2>
@@ -14,21 +16,13 @@
         <mu1>1.0</mu1>
         <mu2>1.0</mu2>
     </gazebo>
-    <gazebo reference="front_castor_wheel_link">
-        <mu1>0.0</mu1>
-        <mu2>0.0</mu2>
-    </gazebo>
-    <gazebo reference="rear_castor_wheel_link">
-        <mu1>0.0</mu1>
-        <mu2>0.0</mu2>
-    </gazebo>
 
     <gazebo>
         <!-- Turns /cmd_vel into wheel speeds, and works out /odom from how far the wheels turned. -->
         <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
             <left_joint>base_left_wheel_joint</left_joint>
             <right_joint>base_right_wheel_joint</right_joint>
-            <!-- Centre of one wheel to centre of the other: 2 x 0.095 = 0.19 -->
+            <!-- Centre of one wheel to centre of the other: 2 x wheel_y (v1: 0.19 m, v2: 0.23 m) -->
             <wheel_separation>${2 * wheel_y}</wheel_separation>
             <wheel_radius>${wheel_radius}</wheel_radius>
             <topic>cmd_vel</topic>

@@ -46,7 +46,7 @@
             <visual>
                 <origin xyz="${mx} ${my} ${mz}" rpy="0 0 ${mesh_yaw}"/>
                 <geometry>
-                    <mesh filename="package://delivery_bot_description/meshes/${mesh}.stl" scale="${mesh_scale}"/>
+                    <mesh filename="package://delivery_bot_description/meshes/v1/${mesh}.stl" scale="${mesh_scale}"/>
                 </geometry>
                 <material name="${material}"/>
             </visual>
@@ -72,7 +72,7 @@
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 ${mesh_yaw}"/>
                 <geometry>
-                    <mesh filename="package://delivery_bot_description/meshes/lower_plate.stl" scale="${mesh_scale}"/>
+                    <mesh filename="package://delivery_bot_description/meshes/v1/lower_plate.stl" scale="${mesh_scale}"/>
                 </geometry>
                 <material name="grey"/>
             </visual>

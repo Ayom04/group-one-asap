@@ -61,14 +61,14 @@
             <visual>
                 <origin xyz="0 0 ${-castor_riser_height}" rpy="0 0 ${mesh_yaw}"/>
                 <geometry>
-                    <mesh filename="package://delivery_bot_description/meshes/caster_riser.stl" scale="${mesh_scale}"/>
+                    <mesh filename="package://delivery_bot_description/meshes/v1/caster_riser.stl" scale="${mesh_scale}"/>
                 </geometry>
                 <material name="grey"/>
             </visual>
             <visual>
                 <origin xyz="0 0 ${-castor_riser_height - castor_shim_thickness}" rpy="0 0 ${mesh_yaw}"/>
                 <geometry>
-                    <mesh filename="package://delivery_bot_description/meshes/caster_shim.stl" scale="${mesh_scale}"/>
+                    <mesh filename="package://delivery_bot_description/meshes/v1/caster_shim.stl" scale="${mesh_scale}"/>
                 </geometry>
                 <material name="grey"/>
             </visual>

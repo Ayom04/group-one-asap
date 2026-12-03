@@ -6,6 +6,7 @@ Starts:  sim.launch.py (Gazebo, the robot, the bridge)  with world:=room.sdf by 
          rviz2 with the map                              rviz/slam.rviz; rviz:=false to leave it out
 
 Run it:  ros2 launch delivery_bot_bringup slam.launch.py
+         ros2 launch delivery_bot_bringup slam.launch.py version:=v1   (the round v1 body)
 Drive:   ros2 run teleop_twist_keyboard teleop_twist_keyboard
 Save:    ros2 run nav2_map_server map_saver_cli -f ~/ros2_ws/src/delivery_bot/delivery_bot_bringup/maps/room \
            --ros-args -p use_sim_time:=true -p save_map_timeout:=10.0
@@ -24,6 +25,8 @@ def generate_launch_description():
     here = FindPackageShare('delivery_bot_bringup')
 
     return LaunchDescription([
+        DeclareLaunchArgument('version', default_value='v2', choices=['v1', 'v2'],
+                              description='Robot body: v2 = square (default), v1 = round SR500'),
         DeclareLaunchArgument('world', default_value='room.sdf',
                               description='The world to map: a file in worlds/'),
         DeclareLaunchArgument('gui', default_value='true', choices=['true', 'false'],
@@ -41,15 +44,17 @@ def generate_launch_description():
         GroupAction(scoped=True, actions=[
             IncludeLaunchDescription(
                 PathJoinSubstitution([here, 'launch', 'sim.launch.py']),
-                launch_arguments={'world': LaunchConfiguration('world'),
+                launch_arguments={'version': LaunchConfiguration('version'),
+                                  'world': LaunchConfiguration('world'),
                                   'gui': LaunchConfiguration('gui'),
                                   'rviz': 'false'}.items()),
         ]),
 
         # slam_toolbox's own launch: it starts the node and takes it through
         # configure -> activate. It publishes /map and the map -> odom transform.
-        # It waits 5 s for Gazebo to finish loading: slam_toolbox keeps its first scan and takes
-        # no other until the robot moves, so a scan from a half-loaded world would be the whole map.
+        # It starts 5 s after Gazebo, once /scan, /odom and the transforms are flowing.
+        # The map stays a small patch until the robot moves: slam_toolbox marks a cell only when
+        # two scans agree (min_pass_through: 2), and takes a new scan every 20 cm or 17 degrees.
         TimerAction(period=5.0, actions=[
             IncludeLaunchDescription(
                 PathJoinSubstitution(

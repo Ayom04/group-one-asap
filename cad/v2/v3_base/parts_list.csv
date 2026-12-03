@@ -1,0 +1,27 @@
+part,file,qty,needed_for,holes,fasteners,notes
+BIN-01_Base,BIN-01_Base.stl,1,2WD and 4WD,"27 x M3 clearance d3.4 (caster 3, L298N 2x4, motor mounts front 8 + rear 8); 4 x M2.5 clearance d2.9 (Pi); 4 x M3 countersink d6.4 90deg at x -51.67 y +-70/+-90; rocker cutout 13.0 x 19.6; front port 11 x 6",see rows below,Floor 2 mm. UPS locating lip removed (UPS no longer fitted). Battery lip and front cradle kept.
+BIN-02_MotorMount_FL,BIN-02_MotorMount_FL.stl,1,2WD and 4WD,"5 x M3 d3.4 through the 5 mm flange, each with an M3 nut trap (5.8 AF x 2.6) underneath; 9 x M3 d3.4 in the gearbox face",see rows below,5th flange hole (46.3 / 83.15) is the L298N corner bolt.
+BIN-03_MotorMount_FR,BIN-03_MotorMount_FR.stl,1,2WD and 4WD,as FL (y mirrored positions),see rows below,
+BIN-04_MotorMount_RL,BIN-04_MotorMount_RL.stl,1,4WD only,"4 x M3 d3.4 + nut traps; 9 x M3 d3.4 in the gearbox face",see rows below,Translated copy of FL (not mirrored: the motor faces the same way).
+BIN-05_MotorMount_RR,BIN-05_MotorMount_RR.stl,1,4WD only,as RL,see rows below,
+BIN-06_CasterMount,BIN-06_CasterMount.stl,1,2WD only,"3 x M3 d3.4 to the floor (nuts go in through the side tunnels); 2 x M3 d3.4 for the caster plate; 1 x M2.5 d2.9 (Pi bolt through the top flange); 15.4 x 24.4 x 5 pocket for the caster plate",see rows below,Remove the caster (and this mount) in 4WD.
+,,,,,,
+fastener,size,qty,joint,,,assembly note
+socket or button head bolt,M3 x 8,8,floor -> front motor mounts,,,"nut in the mount's trap. The 4 holes at x +83.9 are at the bottom of the corner tubes: use a ball-end 2.5 mm hex key at least 70 mm long"
+hex nut,M3,8,front motor mounts,,,
+flat head bolt (DIN 7991),M3 x 8,4,floor -> rear motor mounts at x -51.67,,,4WD only; head sits flush in the countersink so parts on the floor stay flat
+socket or button head bolt,M3 x 8,4,floor -> rear motor mounts at x -83.9 (corner tubes),,,4WD only; long hex key as above
+hex nut,M3,8,rear motor mounts,,,4WD only
+bolt,M3 x 6,24,JGB37 gearbox face -> mount (6 per motor; 12 for 2WD),,,check the gearbox thread depth before buying longer screws
+bolt,M3 x 12,6,L298N (3 per board) through 6 mm spacer and floor,,,nut under the floor
+bolt,M3 x 16,2,L298N corner (46.3 / +-83.15) through spacer + floor + motor-mount flange,,,nut in the flange trap; this bolt also clamps the mount
+spacer (nylon or brass),M3 x 6 mm,8,under each L298N corner,,,keeps the board's solder pins off the floor
+hex nut,M3,6,L298N regular holes,,,
+bolt,M3 x 10,3,floor -> caster mount,,,nuts in through the side tunnels
+bolt,M3 x 10,2,caster plate -> caster mount,,,"CHECK: in the CAD the caster's 4 mm holes are only 1.1 mm from the ball housing, so a standard M3 head/nut may foul it. If it does, use the plate's four 2 mm holes with M2 instead (ask for the mount change)"
+hex nut,M3,5,caster mount,,,
+standoff F-F,M2.5 x 10 mm,4,Pi,,,Pi must sit at least 8 mm up (caster bolt head under it at -70 / 0)
+bolt,M2.5 x 8,3,floor -> Pi standoffs (from below),,,"the one at (-81.54, 26.57) is above the caster mount's hollow: fit it before the caster mount"
+bolt,M2.5 x 12,1,"Pi hole (-81.54, -31.43) through floor + caster-mount flange",,,fit from inside the caster mount before the mount goes on
+bolt,M2.5 x 6,4,Pi board -> standoffs,,,Pi USB/Ethernet end must face -y (right side); the other way it hits the battery frame
+rocker switch,KCD1-101,1,front wall cutout 13.0 x 19.6,,,"TEST-FIT first: in the CAD the snap latches sit 0.8 mm inside the 2 mm wall (made for ~1.2 mm panels). If it will not click in, the wall can be thinned locally"

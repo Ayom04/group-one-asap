@@ -1,33 +1,29 @@
 <?xml version="1.0"?>
 <!--
-  SR500 delivery bot: a round, two-deck, differential-drive robot (240 mm across) with a cargo
-  compartment, a lid and a 360-degree lidar on top.
+  The delivery bot. Two versions of the body share the same drive, sensor and Gazebo setup:
 
-  The STL parts (meshes/) come from the SR500 Bot Assembly CAD export. They are in millimetres and
-  each was exported at its own origin, so the xacro files below scale them to metres and stack them.
+    v2 (default)  square, 200 x 200 mm: the other group's v3 base tray and motor mounts (2WD,
+                  JGB37-520 motors, castor at the back), then the nithub2 and nithub1 decks.
+                  urdf/v2/, meshes/v2/
+    v1            the round SR500 (240 mm across).  urdf/v1/, meshes/v1/
+
+  Pick one with the xacro argument:  xacro delivery_bot.urdf.xacro version:=v1
+  Every launch file takes the same argument:  version:=v1
+
+  The STL parts are in millimetres; the xacro files scale them to metres and place them.
   Frames follow REP-103: X forward, Y left, Z up.
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="delivery_bot">
+    <xacro:arg name="version" default="v2"/>
+
     <!--Materials-->
     <xacro:include filename="$(find delivery_bot_description)/urdf/materials.xacro"/>
     <!--Inertia macros-->
     <xacro:include filename="$(find delivery_bot_description)/urdf/inertia.xacro"/>
-    <!--Base: lower plate, battery, decks, skins, cargo tray, lid-->
-    <xacro:include filename="$(find delivery_bot_description)/urdf/base/delivery_bot_base.xacro"/>
-    <!--Wheels and castors-->
-    <xacro:include filename="$(find delivery_bot_description)/urdf/wheels/delivery_bot_wheels.xacro"/>
-    <!--Sensors-->
-    <xacro:include filename="$(find delivery_bot_description)/urdf/sensors/delivery_bot_lidar.xacro"/>
-    <!--Gazebo only: friction, drive, joint states, lidar-->
+
+    <!--The body, wheels, castors and lidar of the chosen version-->
+    <xacro:include filename="$(find delivery_bot_description)/urdf/$(arg version)/delivery_bot_$(arg version).xacro"/>
+
+    <!--Gazebo only: wheel friction, drive, joint states, lidar sensor (the same for both)-->
     <xacro:include filename="$(find delivery_bot_description)/urdf/delivery_bot.gazebo.xacro"/>
-
-
-    <!--Function Calls-->
-    <xacro:delivery_bot_base prefix=""/>
-    <xacro:delivery_bot_wheel prefix="left_" reflect="1"/>
-    <xacro:delivery_bot_wheel prefix="right_" reflect="-1"/>
-    <xacro:delivery_bot_castor prefix="front_" reflect="1"/>
-    <xacro:delivery_bot_castor prefix="rear_" reflect="-1"/>
-    <xacro:delivery_bot_lidar prefix=""/>
-
 </robot>

@@ -3,7 +3,7 @@
 <package format="3">
   <name>delivery_bot_description</name>
   <version>0.0.1</version>
-  <description>URDF (xacro), STL meshes and RViz view of the SR500 delivery bot</description>
+  <description>URDF (xacro), STL meshes and RViz view of the delivery bot: v2 (square, default) and v1 (round SR500)</description>
   <maintainer email="ayom04@todo.todo">ayom04</maintainer>
   <license>Apache-2.0</license>
 

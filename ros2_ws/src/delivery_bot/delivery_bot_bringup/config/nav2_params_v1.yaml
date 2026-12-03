@@ -1,4 +1,4 @@
-# Nav2 settings for the delivery bot, started from nav2_bringup's params/nav2_params.yaml (Jazzy).
+# Nav2 settings for the v1 (round) delivery bot, started from nav2_bringup's params/nav2_params.yaml (Jazzy).
 # Lines changed for this robot are marked "# bot":
 #   frames      base_footprint is the robot's base frame (not base_link)
 #   size        robot_radius 0.13 (the body is 0.24 m across), inflation 0.35 m

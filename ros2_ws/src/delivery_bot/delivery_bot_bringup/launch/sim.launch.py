@@ -8,6 +8,7 @@ Starts:  Gazebo (gz sim) with a world   world:=room.sdf for another; gui:=false:
          rviz2                            rviz:=false to leave it out
 
 Run it:  ros2 launch delivery_bot_bringup sim.launch.py
+         ros2 launch delivery_bot_bringup sim.launch.py version:=v1   (the round v1 body)
          ros2 launch delivery_bot_bringup sim.launch.py world:=room.sdf
 Drive:   ros2 run teleop_twist_keyboard teleop_twist_keyboard
 """
@@ -30,9 +31,12 @@ def generate_launch_description():
     gz_launch = PathJoinSubstitution(
         [FindPackageShare('ros_gz_sim'), 'launch', 'gz_sim.launch.py'])
 
-    robot_description = ParameterValue(Command(['xacro ', model]), value_type=str)
+    robot_description = ParameterValue(
+        Command(['xacro ', model, ' version:=', LaunchConfiguration('version')]), value_type=str)
 
     return LaunchDescription([
+        DeclareLaunchArgument('version', default_value='v2', choices=['v1', 'v2'],
+                              description='Robot body: v2 = square (default), v1 = round SR500'),
         DeclareLaunchArgument('world', default_value='empty.sdf',
                               description='A file in worlds/, or one of Gazebo\'s own worlds'),
         DeclareLaunchArgument('gui', default_value='true', choices=['true', 'false'],

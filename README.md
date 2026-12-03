@@ -2,7 +2,8 @@
 
 | Folder | What it holds |
 |---|---|
-| [`ros2_ws/`](ros2_ws/) | ROS 2 Jazzy workspace. [`ros2_ws/src/delivery_bot`](ros2_ws/src/delivery_bot/) is the SR500 delivery robot: model, Gazebo simulation, SLAM mapping and Nav2 navigation. Its README covers building and running it. |
+| [`ros2_ws/`](ros2_ws/) | ROS 2 Jazzy workspace. [`ros2_ws/src/delivery_bot`](ros2_ws/src/delivery_bot/) is the delivery robot: model, Gazebo simulation, SLAM mapping and Nav2 navigation. Its README covers building and running it. Two bodies: **v2** (square, the default) and **v1** (round SR500), chosen with `version:=v1` on any launch file. |
+| [`cad/`](cad/) | The CAD parts of both bodies: `cad/v2` (the other group's v3 base and our nithub decks) and `cad/v1` (the round SR500). |
 
 ## Requirements (ROS)
 

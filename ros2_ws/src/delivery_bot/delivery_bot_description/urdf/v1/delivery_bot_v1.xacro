@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+  v1: the SR500, a round, two-deck robot (240 mm across) with a cargo compartment, a lid and a
+  360-degree lidar on top. Two drive wheels in the middle, ball castors front and back.
+
+  Meshes: meshes/v1/, from the SR500 Bot Assembly CAD export (cad/v1 in the repo).
+  Use it with version:=v1 on any launch file.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!--Base: lower plate, battery, decks, skins, cargo tray, lid-->
+    <xacro:include filename="$(find delivery_bot_description)/urdf/v1/base/delivery_bot_base.xacro"/>
+    <!--Wheels and castors-->
+    <xacro:include filename="$(find delivery_bot_description)/urdf/v1/wheels/delivery_bot_wheels.xacro"/>
+    <!--Sensors-->
+    <xacro:include filename="$(find delivery_bot_description)/urdf/v1/sensors/delivery_bot_lidar.xacro"/>
+
+    <xacro:delivery_bot_base prefix=""/>
+    <xacro:delivery_bot_wheel prefix="left_" reflect="1"/>
+    <xacro:delivery_bot_wheel prefix="right_" reflect="-1"/>
+    <xacro:delivery_bot_castor prefix="front_" reflect="1"/>
+    <xacro:delivery_bot_castor prefix="rear_" reflect="-1"/>
+    <xacro:delivery_bot_lidar prefix=""/>
+
+    <!-- The castors slide (no friction). The drive wheels' friction is in delivery_bot.gazebo.xacro. -->
+    <gazebo reference="front_castor_wheel_link">
+        <mu1>0.0</mu1>
+        <mu2>0.0</mu2>
+    </gazebo>
+    <gazebo reference="rear_castor_wheel_link">
+        <mu1>0.0</mu1>
+        <mu2>0.0</mu2>
+    </gazebo>
+</robot>

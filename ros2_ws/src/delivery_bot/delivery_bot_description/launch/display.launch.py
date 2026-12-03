@@ -6,6 +6,7 @@ Starts:  robot_state_publisher      reads the model, publishes /robot_descriptio
          rviz2                      draws the robot
 
 Run it:  ros2 launch delivery_bot_description display.launch.py
+         ros2 launch delivery_bot_description display.launch.py version:=v1   (the round v1 body)
 """
 
 from launch import LaunchDescription
@@ -22,10 +23,13 @@ def generate_launch_description():
     model = PathJoinSubstitution([share, 'urdf', 'delivery_bot.urdf.xacro'])
     rviz_config = PathJoinSubstitution([share, 'rviz', 'delivery_bot.rviz'])
 
-    # Run `xacro <file>` and hand its output (plain URDF text) to robot_state_publisher.
-    robot_description = ParameterValue(Command(['xacro ', model]), value_type=str)
+    # Run `xacro <file> version:=...` and hand its output (plain URDF text) to robot_state_publisher.
+    robot_description = ParameterValue(
+        Command(['xacro ', model, ' version:=', LaunchConfiguration('version')]), value_type=str)
 
     return LaunchDescription([
+        DeclareLaunchArgument('version', default_value='v2', choices=['v1', 'v2'],
+                              description='Robot body: v2 = square (default), v1 = round SR500'),
         DeclareLaunchArgument('gui', default_value='true', choices=['true', 'false'],
                               description='Start the joint_state_publisher_gui sliders'),
         Node(

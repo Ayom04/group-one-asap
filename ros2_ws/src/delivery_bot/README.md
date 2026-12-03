@@ -9,7 +9,7 @@ SR500 Bot Assembly STL parts and runs in Gazebo Harmonic.
 | Package | What it holds |
 |---|---|
 | `delivery_bot_description` | The robot model (xacro), STL meshes, and an RViz-only launch with joint sliders |
-| `delivery_bot_bringup` | Gazebo launch, worlds (`empty.sdf`, `room.sdf`), ROS–Gazebo bridge config, RViz configs, SLAM (slam_toolbox) launch and config, saved maps |
+| `delivery_bot_bringup` | Gazebo launch, worlds (`empty.sdf`, `room.sdf`), ROS–Gazebo bridge config, RViz configs, SLAM (slam_toolbox) and navigation (Nav2) launches and configs, saved maps |
 
 ```
 delivery_bot/
@@ -28,7 +28,8 @@ delivery_bot/
 └── delivery_bot_bringup/
     ├── launch/sim.launch.py            Gazebo + robot + bridge
     ├── launch/slam.launch.py           sim + slam_toolbox, to build a map
-    ├── config/bridge.yaml  config/slam_toolbox.yaml
+    ├── launch/navigation.launch.py     sim + Nav2 on a saved map: click a goal, it drives there
+    ├── config/bridge.yaml  config/slam_toolbox.yaml  config/nav2_params.yaml
     ├── rviz/sim.rviz  rviz/slam.rviz
     ├── worlds/                         empty.sdf, room.sdf
     └── maps/                           room.yaml + room.pgm (saved map of room.sdf)
@@ -108,6 +109,44 @@ travel, because the robot is small and slow.
 The map→odom→base_footprint transforms come from slam_toolbox (`map → odom`) and the diff-drive
 plugin (`odom → base_footprint`). In RViz the fixed frame is `map`.
 
+## Navigate (Nav2)
+
+`navigation.launch.py` starts the simulation, Nav2 with the saved map, and RViz with Nav2's tools:
+
+```bash
+ros2 launch delivery_bot_bringup navigation.launch.py
+```
+
+Wait about 15 s, until RViz shows the map and the robot. Then:
+
+1. Click **Nav2 Goal** in RViz's top toolbar.
+2. Click on the map where the robot should go, and drag to set which way it should face.
+
+The robot plans a path around the walls and boxes (green line), and drives there. Click a new goal
+at any time to change its mind.
+
+- **Where it thinks it is:** AMCL matches the lidar to the map. It starts at the spawn pose
+  (0, 0, facing +X), so no "2D Pose Estimate" is needed. If you move the robot by hand in Gazebo, or
+  spawn it elsewhere, use **2D Pose Estimate** in RViz to show it where it is.
+- **Map and world go together:** the default is `room.sdf` with `maps/room.yaml`. For another world,
+  make its map first (above), then run
+  `ros2 launch delivery_bot_bringup navigation.launch.py world:=<world>.sdf map:=<full path to its .yaml>`.
+- Options: `gui:=false`, `rviz:=false`, `params_file:=...`.
+
+The settings are in `config/nav2_params.yaml`, which starts from Nav2's defaults (MPPI controller,
+NavFn planner, collision monitor). Lines changed for this robot are marked `# bot`:
+
+| Setting | Value | Why |
+|---|---|---|
+| Base frame | `base_footprint` | The robot's root frame |
+| Robot radius / inflation | 0.13 m / 0.35 m | The body is 0.24 m across |
+| Top speed | 0.3 m/s, 1.5 rad/s | Within the Gazebo diff-drive plugin's limits |
+| Acceleration | 0.5 m/s², 1.5 rad/s² | The diff-drive plugin's limits |
+| AMCL lidar range | 0.12–12 m | The lidar's range |
+| AMCL start pose | (0, 0, 0) | The spawn pose |
+| Collision monitor | 0.5 s transform tolerance, 2 s scan timeout | In simulation, scans can arrive a little ahead of the latest odom transform. The defaults (0.2 s, 1 s) made it stop the robot again and again |
+| MPPI samples | 1000 | Half the default, to leave CPU for Gazebo |
+
 ### Topics
 
 | Topic | Type | Direction |
@@ -118,7 +157,9 @@ plugin (`odom → base_footprint`). In RViz the fixed frame is `map`.
 | `/joint_states` | `sensor_msgs/JointState` | Gazebo → ROS |
 | `/scan` | `sensor_msgs/LaserScan` (360 samples, 0.12–12 m, 10 Hz) | Gazebo → ROS |
 | `/clock` | `rosgraph_msgs/Clock` | Gazebo → ROS |
-| `/map` | `nav_msgs/OccupancyGrid` | slam_toolbox, while mapping |
+| `/map` | `nav_msgs/OccupancyGrid` | slam_toolbox while mapping; map_server while navigating |
+| `/goal_pose` | `geometry_msgs/PoseStamped` | RViz's Nav2 Goal → Nav2 |
+| `/plan` | `nav_msgs/Path` | Nav2's planned path |
 
 ## The model
 
@@ -196,3 +237,7 @@ To change the wheel size, ride height or castor position, edit the properties at
   waypoint.
 - SLAM in `room.sdf`, driving the same route: the saved map is square, to scale, with both boxes in
   place, and slam_toolbox's pose matched the true pose to within 1 cm.
+- Nav2 in `room.sdf` with `maps/room.yaml`, three goals in a row: (−3, 3), then (4, −4), where the
+  straight line runs through the low box, then back to (0, 0). All three succeeded, in 30–50 s each,
+  ending 7–12 cm from the goal by Gazebo's true pose. No recovery spins and no collision-monitor
+  stops.

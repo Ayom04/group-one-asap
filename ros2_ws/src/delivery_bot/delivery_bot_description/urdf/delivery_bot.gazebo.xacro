@@ -36,7 +36,8 @@
             <tf_topic>model/delivery_bot/tf</tf_topic>
             <frame_id>odom</frame_id>
             <child_frame_id>base_footprint</child_frame_id>
-            <odom_publish_frequency>30</odom_publish_frequency>
+            <!-- 50 Hz: the lidar scans (10 Hz) then always have a recent odom transform to match. -->
+            <odom_publish_frequency>50</odom_publish_frequency>
             <max_linear_velocity>0.5</max_linear_velocity>
             <!-- Ramp the wheel speeds up and down as real motors would. A jump straight to full
                  speed makes the light robot skid, and a skid is invisible to /odom. -->

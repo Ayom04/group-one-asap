@@ -3,7 +3,7 @@
 <package format="3">
   <name>delivery_bot_bringup</name>
   <version>0.0.1</version>
-  <description>Brings up the SR500 delivery bot in Gazebo Harmonic, and maps worlds with slam_toolbox</description>
+  <description>Brings up the SR500 delivery bot in Gazebo Harmonic, maps worlds with slam_toolbox and navigates them with Nav2</description>
   <maintainer email="ayom04@todo.todo">ayom04</maintainer>
   <license>Apache-2.0</license>
 
@@ -18,6 +18,7 @@
   <exec_depend>teleop_twist_keyboard</exec_depend>
   <exec_depend>slam_toolbox</exec_depend>
   <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

@@ -11,7 +11,7 @@ Save:    ros2 run nav2_map_server map_saver_cli -f ~/ros2_ws/src/delivery_bot/de
 """
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -34,11 +34,15 @@ def generate_launch_description():
                               description='slam_toolbox settings'),
 
         # The simulation, with its own RViz turned off: the map view below replaces it.
-        IncludeLaunchDescription(
-            PathJoinSubstitution([here, 'launch', 'sim.launch.py']),
-            launch_arguments={'world': LaunchConfiguration('world'),
-                              'gui': LaunchConfiguration('gui'),
-                              'rviz': 'false'}.items()),
+        # The group keeps rviz:=false inside sim.launch.py. Without it the value leaks back
+        # into this file and the map view below never starts.
+        GroupAction(scoped=True, actions=[
+            IncludeLaunchDescription(
+                PathJoinSubstitution([here, 'launch', 'sim.launch.py']),
+                launch_arguments={'world': LaunchConfiguration('world'),
+                                  'gui': LaunchConfiguration('gui'),
+                                  'rviz': 'false'}.items()),
+        ]),
 
         # slam_toolbox's own launch: it starts the node and takes it through
         # configure -> activate. It publishes /map and the map -> odom transform.

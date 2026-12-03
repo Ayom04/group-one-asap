@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<!--
+  The body. base_link is the centre of the underside of the lower plate.
+  Heights of the stack, all in metres above base_link (part thicknesses measured from the STLs):
+
+    0.000  lower plate           4 mm
+    0.004  lower skin  + battery 83 mm  (battery case sits on the plate)
+    0.087  upper deck            4 mm
+    0.091  upper skin + cargo tray, 121 mm: the cargo compartment
+    0.212  lid                   5 mm
+    0.217  lidar ring            6.5 mm  (lidar sits on it: see sensors/)
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- The STLs are in millimetres. -->
+    <xacro:property name="mesh_scale" value="0.001 0.001 0.001" />
+    <!-- The CAD front is its -Y; turning every part a quarter-turn makes it face ROS +X. -->
+    <xacro:property name="mesh_yaw" value="${pi/2}" />
+
+    <xacro:property name="base_radius" value="0.121" />
+    <xacro:property name="plate_thickness" value="0.004" />
+    <xacro:property name="skin_lower_height" value="0.083" />
+    <xacro:property name="deck_thickness" value="0.004" />
+    <xacro:property name="skin_upper_height" value="0.121" />
+    <xacro:property name="lid_thickness" value="0.005" />
+    <xacro:property name="lidar_ring_thickness" value="0.0065" />
+
+    <xacro:property name="skin_lower_z" value="${plate_thickness}" />
+    <xacro:property name="upper_deck_z" value="${skin_lower_z + skin_lower_height}" />
+    <xacro:property name="skin_upper_z" value="${upper_deck_z + deck_thickness}" />
+    <xacro:property name="lid_z" value="${skin_upper_z + skin_upper_height}" />
+    <xacro:property name="lidar_ring_z" value="${lid_z + lid_thickness}" />
+    <xacro:property name="body_height" value="${lidar_ring_z + lidar_ring_thickness}" />
+
+    <!-- How high base_link sits above the floor: castor riser 39 mm + shim 2 mm + ball castor 10 mm. -->
+    <xacro:property name="base_z" value="0.051" />
+
+    <xacro:property name="base_mass" value="0.40" />   <!-- lower plate, two motors, electronics -->
+    <xacro:property name="battery_mass" value="0.35" />
+
+
+    <!-- One printed part, fixed to base_link at height z. Visual only: the body's collision is
+         one cylinder on base_link. The inertia treats the part as a solid cylinder. -->
+    <xacro:macro name="body_part" params="name mesh z mass radius height material
+                                          mx:=0 my:=0 mz:=0">
+        <link name="${name}_link">
+            <visual>
+                <origin xyz="${mx} ${my} ${mz}" rpy="0 0 ${mesh_yaw}"/>
+                <geometry>
+                    <mesh filename="package://delivery_bot_description/meshes/${mesh}.stl" scale="${mesh_scale}"/>
+                </geometry>
+                <material name="${material}"/>
+            </visual>
+
+            <xacro:cylinder_inertia m="${mass}" r="${radius}" h="${height}">
+                <origin xyz="0 0 ${height/2}" rpy="0 0 0"/>
+            </xacro:cylinder_inertia>
+        </link>
+
+        <joint name="base_${name}_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="${name}_link"/>
+            <origin xyz="0 0 ${z}" rpy="0 0 0"/>
+        </joint>
+    </xacro:macro>
+
+
+    <xacro:macro name="delivery_bot_base" params="prefix">
+        <link name="base_footprint"/>
+
+        <!-- The lower plate, with the two wheel cut-outs at the sides. -->
+        <link name="base_link">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 ${mesh_yaw}"/>
+                <geometry>
+                    <mesh filename="package://delivery_bot_description/meshes/lower_plate.stl" scale="${mesh_scale}"/>
+                </geometry>
+                <material name="grey"/>
+            </visual>
+
+            <!-- The whole body, plate to lidar ring, as one cylinder. -->
+            <collision>
+                <origin xyz="0 0 ${body_height/2}" rpy="0 0 0"/>
+                <geometry>
+                    <cylinder radius="${base_radius}" length="${body_height}"/>
+                </geometry>
+            </collision>
+
+            <xacro:cylinder_inertia m="${base_mass}" r="${base_radius}" h="${plate_thickness}">
+                <origin xyz="0 0 ${plate_thickness/2}" rpy="0 0 0"/>
+            </xacro:cylinder_inertia>
+        </link>
+
+        <joint name="base_footprint_joint" type="fixed">
+            <parent link="base_footprint"/>
+            <child link="base_link"/>
+            <origin xyz="0 0 ${base_z}" rpy="0 0 0"/>
+        </joint>
+
+        <!-- The battery case's floor lip reaches 2 mm below its origin: lift it so it sits on the plate. -->
+        <xacro:body_part name="battery" mesh="battery_case" z="${skin_lower_z}" mz="0.002"
+                         mass="${battery_mass}" radius="0.035" height="0.067" material="black"/>
+        <xacro:body_part name="skin_lower" mesh="skin_lower" z="${skin_lower_z}"
+                         mass="0.08" radius="${base_radius}" height="${skin_lower_height}" material="white"/>
+        <xacro:body_part name="upper_deck" mesh="upper_deck" z="${upper_deck_z}"
+                         mass="0.22" radius="0.120" height="${deck_thickness}" material="grey"/>
+        <!-- The upper skin was exported with its corner, not its centre, at the origin
+             (centre at 121.98, 126.39 mm): shift it back, turned by the quarter-turn. -->
+        <xacro:body_part name="skin_upper" mesh="skin_upper" z="${skin_upper_z}" mx="0.12639" my="-0.12198"
+                         mass="0.16" radius="${base_radius}" height="${skin_upper_height}" material="orange"/>
+        <xacro:body_part name="cargo_tray" mesh="cargo_tray" z="${skin_upper_z}"
+                         mass="0.21" radius="0.105" height="0.005" material="grey"/>
+        <xacro:body_part name="lid" mesh="lid" z="${lid_z}"
+                         mass="0.26" radius="0.120" height="${lid_thickness}" material="white"/>
+        <xacro:body_part name="lidar_ring" mesh="lidar_ring" z="${lidar_ring_z}"
+                         mass="0.02" radius="0.041" height="${lidar_ring_thickness}" material="black"/>
+
+    </xacro:macro>
+
+</robot>

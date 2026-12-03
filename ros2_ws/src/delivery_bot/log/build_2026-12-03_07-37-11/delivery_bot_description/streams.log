@@ -1,0 +1,65 @@
+[0.011s] Invoking command in '/home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/saba/ros2_ws/src/delivery_bot/delivery_bot_description -DCMAKE_INSTALL_PREFIX=/home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description
+[0.224s] -- The C compiler identification is GNU 13.3.0
+[0.418s] -- The CXX compiler identification is GNU 13.3.0
+[0.457s] -- Detecting C compiler ABI info
+[0.628s] -- Detecting C compiler ABI info - done
+[0.678s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.688s] -- Detecting C compile features
+[0.692s] -- Detecting C compile features - done
+[0.757s] -- Detecting CXX compiler ABI info
+[0.989s] -- Detecting CXX compiler ABI info - done
+[1.022s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.022s] -- Detecting CXX compile features
+[1.025s] -- Detecting CXX compile features - done
+[1.045s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[1.324s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.806s] -- Configuring done (1.8s)
+[1.812s] -- Generating done (0.0s)
+[1.815s] -- Build files have been written to: /home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description
+[1.824s] Invoked command in '/home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/saba/ros2_ws/src/delivery_bot/delivery_bot_description -DCMAKE_INSTALL_PREFIX=/home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description
+[1.825s] Invoking command in '/home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description -- -j8 -l8
+[1.879s] Invoked command in '/home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description -- -j8 -l8
+[1.893s] Invoking command in '/home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description
+[1.904s] -- Install configuration: ""
+[1.904s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf
+[1.904s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/base
+[1.904s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/base/delivery_bot_base.xacro
+[1.904s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/wheels
+[1.905s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/wheels/delivery_bot_wheels.xacro
+[1.905s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/inertia.xacro
+[1.905s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/delivery_bot.urdf.xacro
+[1.905s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/sensors
+[1.905s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/sensors/delivery_bot_lidar.xacro
+[1.905s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/delivery_bot.gazebo.xacro
+[1.905s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/urdf/materials.xacro
+[1.905s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes
+[1.906s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/lower_plate.stl
+[1.906s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/caster_shim.stl
+[1.906s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/upper_deck.stl
+[1.906s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/lidar_ring.stl
+[1.906s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/cargo_tray.stl
+[1.906s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/battery_case.stl
+[1.906s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/skin_lower.stl
+[1.906s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/lid.stl
+[1.906s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/caster_riser.stl
+[1.907s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/meshes/skin_upper.stl
+[1.907s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/launch
+[1.907s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/launch/display.launch.py
+[1.907s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/rviz
+[1.907s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/rviz/delivery_bot.rviz
+[1.907s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/ament_index/resource_index/package_run_dependencies/delivery_bot_description
+[1.908s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/ament_index/resource_index/parent_prefix_path/delivery_bot_description
+[1.908s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/environment/ament_prefix_path.sh
+[1.908s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/environment/ament_prefix_path.dsv
+[1.908s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/environment/path.sh
+[1.908s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/environment/path.dsv
+[1.909s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/local_setup.bash
+[1.909s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/local_setup.sh
+[1.909s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/local_setup.zsh
+[1.909s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/local_setup.dsv
+[1.909s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/package.dsv
+[1.910s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/ament_index/resource_index/packages/delivery_bot_description
+[1.910s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/cmake/delivery_bot_descriptionConfig.cmake
+[1.910s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/cmake/delivery_bot_descriptionConfig-version.cmake
+[1.910s] -- Installing: /home/saba/ros2_ws/src/delivery_bot/install/delivery_bot_description/share/delivery_bot_description/package.xml
+[1.912s] Invoked command in '/home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/saba/ros2_ws/src/delivery_bot/build/delivery_bot_description

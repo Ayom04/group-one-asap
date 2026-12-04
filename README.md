@@ -4,6 +4,7 @@
 |---|---|
 | [`ros2_ws/`](ros2_ws/) | ROS 2 Jazzy workspace. [`ros2_ws/src/delivery_bot`](ros2_ws/src/delivery_bot/) is the delivery robot: model, Gazebo simulation, SLAM mapping and Nav2 navigation. Its README covers building and running it. Two bodies: **v2** (square, the default) and **v1** (round SR500), chosen with `version:=v1` on any launch file. |
 | [`cad/`](cad/) | The CAD parts of both bodies: `cad/v2` (the other group's v3 base and our nithub decks) and `cad/v1` (the round SR500). |
+| [`web/`](web/) | The hotel web app (Next.js + Supabase): front-desk check-in with QR + PIN, the guest's phone menu and live tracker, the staff dashboard with the robot fleet and theft alerts, hotel admin, and a robot simulator. [`web/README.md`](web/README.md) covers running it and the demo script. |
 
 ## Requirements (ROS)
 

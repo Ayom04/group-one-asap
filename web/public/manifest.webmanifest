@@ -1,0 +1,8 @@
+{
+  "name": "Concierge",
+  "short_name": "Concierge",
+  "start_url": "/stay",
+  "display": "standalone",
+  "background_color": "#F7F3EC",
+  "theme_color": "#14302A"
+}

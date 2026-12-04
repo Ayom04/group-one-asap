@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Ikoyi Brass. Raw palette lives here only; components use the role tokens
+   in @theme below (bg, surface, heading, accent, ...), never raw hex. */
+:root {
+  --ink: #14302A;
+  --paper: #F7F3EC;
+  --linen: #EDE6DA;
+  --card: #FFFDF8;
+  --line: #DDD4C4;
+  --body: #3B4741;
+  --muted: #5E6963;
+
+  --green-50: #EAF3EF; --green-100: #D3E6DE; --green-200: #A9CDBF; --green-300: #7AAE9B;
+  --green-400: #4F8C77; --green-500: #2F6E5B; --green-600: #22594A; --green-700: #1D463A;
+  --green-800: #14302A; --green-900: #0C1F1A;
+  --brass-50: #FBF3E2; --brass-100: #F5E3BE; --brass-200: #ECCB8C; --brass-300: #E2B866;
+  --brass-400: #D29A3C; --brass-500: #B8862F; --brass-600: #9A6C1E; --brass-700: #7C5413;
+  --brass-800: #5C3D0C; --brass-900: #3D2807;
+
+  /* Role tokens (day) */
+  --r-bg: var(--paper);
+  --r-surface: var(--card);
+  --r-surface-alt: var(--linen);
+  --r-border: var(--line);
+  --r-text: var(--body);
+  --r-heading: var(--ink);
+  --r-muted: var(--muted);
+  --r-accent: var(--brass-700);         /* brass as text on light */
+  --r-accent-strong: var(--brass-300);  /* brass on ink */
+  --r-primary: var(--ink);
+  --r-primary-text: var(--paper);
+  --r-success: #2E6B47; --r-success-bg: #E3F0E7;
+  --r-warning: #8A5E14; --r-warning-bg: #FBF0D9;
+  --r-danger: #A63D24;  --r-danger-bg: #F9E3DB;
+  --r-info: #3A5F7D;    --r-info-bg: #E2EBF2;
+}
+
+/* Night shift (dashboard dark mode) */
+[data-theme="night"] {
+  --r-bg: #0F1E1A;
+  --r-surface: #16302A;
+  --r-surface-alt: #1E3B33;
+  --r-border: #1E3B33;
+  --r-text: #EAE3D6;
+  --r-heading: #EAE3D6;
+  --r-muted: #9AA79F;
+  --r-accent: #E2B866;
+  --r-accent-strong: #E2B866;
+  --r-primary: #E2B866;
+  --r-primary-text: #0F1E1A;
+  --r-success: #8FCFA6; --r-success-bg: #1E3B33;
+  --r-warning: #E2B866; --r-warning-bg: #2A2E1E;
+  --r-danger: #F0866A;  --r-danger-bg: #3A2420;
+  --r-info: #9CC0DD;    --r-info-bg: #1E3340;
+}
+
+@theme inline {
+  --color-bg: var(--r-bg);
+  --color-surface: var(--r-surface);
+  --color-surface-alt: var(--r-surface-alt);
+  --color-border: var(--r-border);
+  --color-text: var(--r-text);
+  --color-heading: var(--r-heading);
+  --color-muted: var(--r-muted);
+  --color-accent: var(--r-accent);
+  --color-accent-strong: var(--r-accent-strong);
+  --color-primary: var(--r-primary);
+  --color-primary-text: var(--r-primary-text);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-success: var(--r-success); --color-success-bg: var(--r-success-bg);
+  --color-warning: var(--r-warning); --color-warning-bg: var(--r-warning-bg);
+  --color-danger: var(--r-danger);   --color-danger-bg: var(--r-danger-bg);
+  --color-info: var(--r-info);       --color-info-bg: var(--r-info-bg);
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 { color: var(--r-heading); font-family: var(--font-serif); }
+
+  :focus-visible { outline: 2px solid var(--r-accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}

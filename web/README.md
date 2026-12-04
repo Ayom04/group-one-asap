@@ -3,6 +3,8 @@
 Guests scan a QR in their room, order from the hotel's menu on their phone (no app download),
 and track delivery live. A robot (or a staff runner) brings it up; the guest opens the robot with a PIN.
 
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1j9KEOY7EN_0Fge2DoQ81SDG30YhOimYa/view?usp=sharing)
+
 ## Run it locally
 
 Requirements: Node 24, pnpm, Docker running.

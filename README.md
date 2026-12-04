@@ -1,5 +1,7 @@
 # Group One — ASAP
 
+**Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1j9KEOY7EN_0Fge2DoQ81SDG30YhOimYa/view?usp=sharing)
+
 | Folder | What it holds |
 |---|---|
 | [`ros2_ws/`](ros2_ws/) | ROS 2 Jazzy workspace. [`ros2_ws/src/delivery_bot`](ros2_ws/src/delivery_bot/) is the delivery robot: model, Gazebo simulation, SLAM mapping and Nav2 navigation. Its README covers building and running it. Two bodies: **v2** (square, the default) and **v1** (round SR500), chosen with `version:=v1` on any launch file. |
